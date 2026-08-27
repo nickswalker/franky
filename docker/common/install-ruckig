@@ -1,10 +1,12 @@
 #!/bin/bash
 set -e
 
-echo "Installing ruckig version ${RUCKIG_VERSION}..."
+echo "Installing ruckig from pantor/ruckig@${RUCKIG_COMMIT:?}..."
 TMP_DIR="$(mktemp -d /var/tmp/tmp.XXXXXXXXXX)"
-git clone --depth 1 --branch "v${RUCKIG_VERSION}" https://github.com/pantor/ruckig.git "${TMP_DIR}"
 cd "${TMP_DIR}"
+git init -q
+git fetch --depth 1 https://github.com/pantor/ruckig.git "${RUCKIG_COMMIT}"
+git checkout --detach FETCH_HEAD
 mkdir build
 cd build
 cmake .. -DCMAKE_BUILD_TYPE=Release -DBUILD_EXAMPLES=OFF -DBUILD_TESTS=OFF -DBUILD_PYTHON_MODULE=OFF -DBUILD_CLOUD_CLIENT=OFF
