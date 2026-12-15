@@ -3899,6 +3899,8 @@ Args:
                               dynamics factor for this motion.
     ee_frame: The end-effector frame for which the target is defined. This is a transformation from
               the configured end-effector frame to the end-effector frame the target is defined for.
+    frame: Axes of the target twists. End-effector axes follow the commanded tool orientation
+           throughout the motion.
 
 )doc";
 
@@ -3915,6 +3917,8 @@ static const char *mkd_doc_franky_CartesianVelocityWaypointMotion_CartesianVeloc
                               dynamics factor for this motion.
     ee_frame: The end-effector frame for which the target is defined. This is a transformation from
               the configured end-effector frame to the end-effector frame the target is defined for.
+    frame: Axes of the target twists. End-effector axes follow the commanded tool orientation
+           throughout the motion.
 
 )doc";
 
@@ -3924,6 +3928,10 @@ static const char *mkd_doc_franky_CartesianVelocityWaypointMotion_ee_frame =
     R"doc(The end-effector frame for which the targets are defined.)doc";
 
 static const char *mkd_doc_franky_CartesianVelocityWaypointMotion_ee_frame_2 = R"doc()doc";
+
+static const char *mkd_doc_franky_CartesianVelocityWaypointMotion_frame = R"doc(Axes of the target twists.)doc";
+
+static const char *mkd_doc_franky_CartesianVelocityWaypointMotion_frame_2 = R"doc()doc";
 
 static const char *mkd_doc_franky_CartesianVelocityWaypointMotion_getAbsoluteInputLimits = R"doc()doc";
 
@@ -3936,6 +3944,8 @@ static const char *mkd_doc_franky_CartesianVelocityWaypointMotion_initWaypointMo
 static const char *mkd_doc_franky_CartesianVelocityWaypointMotion_last_elbow_pos = R"doc()doc";
 
 static const char *mkd_doc_franky_CartesianVelocityWaypointMotion_last_elbow_vel = R"doc()doc";
+
+static const char *mkd_doc_franky_CartesianVelocityWaypointMotion_plannerState = R"doc()doc";
 
 static const char *mkd_doc_franky_CartesianVelocityWaypointMotion_setNewWaypoint = R"doc()doc";
 

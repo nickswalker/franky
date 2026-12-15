@@ -177,12 +177,32 @@ two +135° waypoints for +270°).
 
 ## Cartesian Velocity Control
 
+By default, velocities are specified in the base axes. So a positive Z velocity moves the tool upward, even if it points down (for instance).
+If you set `frame=CartesianFrame.EndEffector`, velocities are interpreted in the end effector frame, and a positive Z velocity would move along the tool's own Z axis.
+
+In a `CartesianVelocityWaypointMotion`, `frame` applies to every waypoint.
+`ee_frame` selects the point on the tool whose velocity you control.
+
+The planner limits acceleration and jerk in the selected frame. For example,
+if the tool turns while moving forward at constant speed, it follows a curved
+path. Its velocity is constant in tool coordinates, but it accelerates relative
+to the base because its direction changes. The planner does not account for this
+additional acceleration (angular velocity × linear velocity), so fast motions that
+translate and rotate at once can exceed the robot's limits even though the planned
+motion does not. Reduce the target linear or angular velocity if this additional
+acceleration is significant.
+
 ```python
 from franky import *
 
 # A Cartesian velocity motion with linear (first argument) and angular (second argument)
 # components
 m_cv1 = CartesianVelocityMotion(Twist([0.2, -0.1, 0.1], [0.1, -0.1, 0.2]))
+
+# Move along the tool Z axis as the tool rotates about its Y axis.
+tool_motion = CartesianVelocityMotion(
+    Twist([0, 0, 0.02], [0, 0.1, 0]), frame=CartesianFrame.EndEffector
+)
 
 # With target elbow velocity
 m_cv2 = CartesianVelocityMotion(
