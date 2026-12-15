@@ -3,6 +3,7 @@
 #include <ruckig/ruckig.hpp>
 #include <utility>
 
+#include "cartesian_frame.hpp"
 #include "franky/cartesian_state.hpp"
 #include "franky/robot.hpp"
 #include "franky/util.hpp"
@@ -11,9 +12,11 @@ namespace franky {
 
 CartesianWaypointMotion::CartesianWaypointMotion(
     const std::vector<PositionWaypoint<CartesianState>> &waypoints,
-    const RelativeDynamicsFactor &relative_dynamics_factor, bool return_when_finished, Affine ee_frame)
+    const RelativeDynamicsFactor &relative_dynamics_factor, bool return_when_finished, Affine ee_frame,
+    CartesianFrame frame)
     : PositionWaypointMotion(waypoints, relative_dynamics_factor, return_when_finished),
-      ee_frame_(std::move(ee_frame)) {}
+      ee_frame_(std::move(ee_frame)),
+      frame_(frame) {}
 
 void CartesianWaypointMotion::initWaypointMotion(
     const RobotState &robot_state, const std::optional<franka::CartesianPose> &previous_command,
@@ -113,7 +116,10 @@ void CartesianWaypointMotion::setNewWaypoint(
   }
   CartesianState new_target(waypoint_pose.withElbowState(new_elbow), new_waypoint.target.velocity());
   if (new_waypoint.reference_type == ReferenceType::kRelative) {
-    new_target = prev_target_robot_pose.end_effector_pose() * new_target;
+    const auto start = prev_target_robot_pose.end_effector_pose();
+    const auto pose = detail::applyCartesianOffset(start, waypoint_pose.end_effector_pose(), frame_);
+    const auto velocity = frame_ == CartesianFrame::kBase ? new_target.velocity() : start * new_target.velocity();
+    new_target = CartesianState(RobotPose(pose, new_elbow), velocity);
   }
   auto new_target_transformed = new_target.changeEndEffectorFrame(ee_frame_.inverse());
   auto new_target_ref_frame = ref_frame_.inverse() * new_target_transformed;

@@ -116,6 +116,11 @@ m_cp2 = CartesianMotion(
 # end-effector is oriented differently, it will move in a different direction)
 m_cp3 = CartesianMotion(Affine([0.2, 0.0, 0.0]), ReferenceType.Relative)
 
+# Move 1 cm up along the base Z axis, even when the tool points down.
+up = CartesianMotion(
+    Affine([0.0, 0.0, 0.01]), ReferenceType.Relative, frame=CartesianFrame.Base
+)
+
 # Generalization of CartesianMotion that allows for multiple waypoints. The robot will stop at
 # each of these waypoints. If you want the robot to move continuously, you have to specify a
 # target velocity at every waypoint as shown in the example following this one.
@@ -149,6 +154,20 @@ m_cp5 = CartesianWaypointMotion(
 # Stop the robot in Cartesian position control mode.
 m_cp6 = CartesianStopMotion()
 ```
+
+`frame` selects the axes of relative offsets. The default is `CartesianFrame.EndEffector`.
+`ee_frame` sets the controlled tool pose relative to the configured end effector.
+With either choice of axes, a pure rotation keeps the controlled point in place.
+
+The first relative offset uses the commanded pose when the motion starts, so you can
+prepare a motion for a reaction without reading the robot pose first. In a
+`CartesianWaypointMotion`, each subsequent relative offset starts from the preceding
+target. The same `frame` applies to all relative waypoints. Absolute targets always
+use base coordinates.
+
+`frame` also selects the axes of a relative waypoint's target velocity. With
+`CartesianFrame.EndEffector`, these are the tool axes at the preceding target, before
+the waypoint's own rotation is applied.
 
 Cartesian poses specify a final orientation, not a rotation direction or
 number of turns. Each waypoint therefore uses an equivalent rotation of at

@@ -33,16 +33,22 @@ class CartesianWaypointMotion : public PositionWaypointMotion<franka::CartesianP
    * @param ee_frame                 The end-effector frame for which the target
    * is defined. This is a transformation from the configured end-effector frame
    * to the end-effector frame the target is defined for.
+   * @param frame Axes for relative offsets and their target velocities.
+   * Absolute targets always use the base frame. Rotations pivot about the
+   * controlled point.
    */
   explicit CartesianWaypointMotion(
       const std::vector<PositionWaypoint<CartesianState>> &waypoints,
       const RelativeDynamicsFactor &relative_dynamics_factor = 1.0, bool return_when_finished = true,
-      Affine ee_frame = Affine::Identity());
+      Affine ee_frame = Affine::Identity(), CartesianFrame frame = CartesianFrame::kEndEffector);
 
   /**
    * @brief The end-effector frame for which the targets are defined.
    */
   [[nodiscard]] const Affine &ee_frame() const { return ee_frame_; }
+
+  /** Axes for relative offsets and their target velocities. */
+  [[nodiscard]] CartesianFrame frame() const { return frame_; }
 
  protected:
   void initWaypointMotion(
@@ -66,6 +72,7 @@ class CartesianWaypointMotion : public PositionWaypointMotion<franka::CartesianP
   CartesianState target_state_;
   Affine ref_frame_;
   Affine ee_frame_;
+  CartesianFrame frame_;
 
   static Vector7d vec_cart_rot_elbow(double cart, double rot, double elbow) {
     return {cart, cart, cart, rot, rot, rot, elbow};

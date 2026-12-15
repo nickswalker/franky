@@ -28,6 +28,8 @@ class CartesianImpedanceMotion : public CartesianImpedanceBase {
   struct Params : public CartesianImpedanceBase::Params {
     /** The type of the target reference (relative or absolute). */
     ReferenceType target_type{ReferenceType::kAbsolute};
+    /** Axes for relative pose offsets. The target twist always uses base axes. */
+    CartesianFrame frame{CartesianFrame::kEndEffector};
   };
 
   /**

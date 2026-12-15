@@ -3435,6 +3435,13 @@ Returns:
 
 )doc";
 
+static const char *mkd_doc_franky_CartesianFrame = R"doc(Coordinate axes for Cartesian offsets and velocities.)doc";
+
+static const char *mkd_doc_franky_CartesianFrame_kBase = R"doc(Axes fixed to the robot base.)doc";
+
+static const char *mkd_doc_franky_CartesianFrame_kEndEffector =
+    R"doc(Axes of the controlled end-effector frame, including the ee_frame rotation.)doc";
+
 static const char *mkd_doc_franky_CartesianImpedanceBase =
     R"doc(Base class for client-side cartesian impedance motions.
 
@@ -3712,6 +3719,9 @@ static const char *mkd_doc_franky_CartesianImpedanceMotion_Params =
 See also:
     CartesianImpedanceBase::Params)doc";
 
+static const char *mkd_doc_franky_CartesianImpedanceMotion_Params_frame =
+    R"doc(Axes for relative pose offsets. The target twist always uses base axes.)doc";
+
 static const char *mkd_doc_franky_CartesianImpedanceMotion_Params_target_type =
     R"doc(The type of the target reference (relative or absolute).)doc";
 
@@ -3781,8 +3791,7 @@ static const char *mkd_doc_franky_CartesianMotion_CartesianMotion =
 Args:
     target: The target Cartesian state.
     reference_type: The reference type (absolute or relative). An absolute target is defined in the
-                    robot's base frame, a relative target is defined in the current end-effector
-                    frame.
+                    robot's base frame, a relative target uses the end-effector axes by default.
     relative_dynamics_factor: The relative dynamics factor for this motion. The factor will get
                               multiplied with the robot's global dynamics factor to get the actual
                               dynamics factor for this motion.
@@ -3790,6 +3799,8 @@ Args:
                           last target.
     ee_frame: The end-effector frame for which the target is defined. This is a transformation from
               the configured end-effector frame to the end-effector frame the target is defined for.
+    frame: Axes for relative offsets and their target velocities. Absolute targets always use the
+           base frame. Rotations pivot about the controlled point.
 
 )doc";
 
@@ -3945,6 +3956,8 @@ static const char *mkd_doc_franky_CartesianWaypointMotion_CartesianWaypointMotio
                           holding the last target.
     ee_frame: The end-effector frame for which the target is defined. This is a transformation from
               the configured end-effector frame to the end-effector frame the target is defined for.
+    frame: Axes for relative offsets and their target velocities. Absolute targets always use the
+           base frame. Rotations pivot about the controlled point.
 
 )doc";
 
@@ -3952,6 +3965,11 @@ static const char *mkd_doc_franky_CartesianWaypointMotion_ee_frame =
     R"doc(The end-effector frame for which the targets are defined.)doc";
 
 static const char *mkd_doc_franky_CartesianWaypointMotion_ee_frame_2 = R"doc()doc";
+
+static const char *mkd_doc_franky_CartesianWaypointMotion_frame =
+    R"doc(Axes for relative offsets and their target velocities.)doc";
+
+static const char *mkd_doc_franky_CartesianWaypointMotion_frame_2 = R"doc()doc";
 
 static const char *mkd_doc_franky_CartesianWaypointMotion_getAbsoluteInputLimits = R"doc()doc";
 

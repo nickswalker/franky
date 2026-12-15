@@ -15,4 +15,12 @@ enum class ReferenceType {
   kRelative
 };
 
+/** Coordinate axes for Cartesian offsets and velocities. */
+enum class CartesianFrame {
+  /** Axes fixed to the robot base. */
+  kBase,
+  /** Axes of the controlled end-effector frame, including the ee_frame rotation. */
+  kEndEffector
+};
+
 }  // namespace franky

@@ -16,7 +16,7 @@ class CartesianMotion : public CartesianWaypointMotion {
    * @param target                   The target Cartesian state.
    * @param reference_type           The reference type (absolute or relative).
    * An absolute target is defined in the robot's base frame, a relative target
-   * is defined in the current end-effector frame.
+   * uses the end-effector axes by default.
    * @param relative_dynamics_factor The relative dynamics factor for this
    * motion. The factor will get multiplied with the robot's global dynamics
    * factor to get the actual dynamics factor for this motion.
@@ -25,11 +25,14 @@ class CartesianMotion : public CartesianWaypointMotion {
    * @param ee_frame                 The end-effector frame for which the target
    * is defined. This is a transformation from the configured end-effector frame
    * to the end-effector frame the target is defined for.
+   * @param frame Axes for relative offsets and their target velocities.
+   * Absolute targets always use the base frame. Rotations pivot about the
+   * controlled point.
    */
   explicit CartesianMotion(
       const CartesianState &target, ReferenceType reference_type = ReferenceType::kAbsolute,
       const RelativeDynamicsFactor &relative_dynamics_factor = 1.0, bool return_when_finished = true,
-      const Affine &ee_frame = Affine::Identity());
+      const Affine &ee_frame = Affine::Identity(), CartesianFrame frame = CartesianFrame::kEndEffector);
 };
 
 }  // namespace franky

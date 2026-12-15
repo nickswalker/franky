@@ -8,6 +8,10 @@ using namespace pybind11::literals;  // to bring in the '_a' literal
 using namespace franky;
 
 void bind_enums(py::module &m) {
+  py::enum_<CartesianFrame>(m, "CartesianFrame", DOC(franky, CartesianFrame))
+      .value("Base", CartesianFrame::kBase, DOC(franky, CartesianFrame, kBase))
+      .value("EndEffector", CartesianFrame::kEndEffector, DOC(franky, CartesianFrame, kEndEffector));
+
   py::enum_<ReferenceType>(m, "ReferenceType", DOC(franky, ReferenceType))
       .value("Relative", ReferenceType::kRelative, DOC(franky, ReferenceType, kRelative))
       .value("Absolute", ReferenceType::kAbsolute, DOC(franky, ReferenceType, kAbsolute));

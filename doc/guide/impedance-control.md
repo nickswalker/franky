@@ -126,7 +126,13 @@ discontinuity errors from abrupt torque steps.
 
 ## Cartesian Impedance Control
 
-Cartesian impedance follows the same split:
+Cartesian impedance follows the same split.
+
+For `target_type=ReferenceType.Relative`, `frame` selects the axes for the pose offset
+at motion start. Use `CartesianFrame.Base` for base axes or leave the default for
+end-effector axes. This choice is independent of `use_local_frame`, which controls
+the stiffness axes. Unlike the target velocities of relative Cartesian waypoints,
+`target_twist` always uses base axes.
 
 ```python
 from franky import Affine, CartesianImpedanceMotion, ReferenceType
