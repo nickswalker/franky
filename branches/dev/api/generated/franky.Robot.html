@@ -6,8 +6,8 @@
 <link rel="index" title="Index" href="../../genindex.html"><link rel="search" title="Search" href="../../search.html"><link rel="next" title="franky.Model" href="franky.Model.html"><link rel="prev" title="🐍 Python API" href="../python.html">
         <link rel="prefetch" href="../../_static/logo.svg" as="image">
 
-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
-        <title>franky.Robot - franky 2.0.0</title>
+    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+        <title>franky.Robot - franky 2.1.0</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
@@ -167,7 +167,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../index.html"><div class="brand">franky 2.0.0</div></a>
+      <a href="../../index.html"><div class="brand">franky 2.1.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -191,7 +191,7 @@
     <img class="sidebar-logo" src="../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">franky 2.0.0</span>
+  <span class="sidebar-brand-text">franky 2.1.0</span>
   
 </a><form class="sidebar-search-container" method="get" action="../../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -203,6 +203,7 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../getting-started/installation.html">⚙️ Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../getting-started/docker.html">🐋 Using Docker</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting-started/troubleshooting.html">🩺 Troubleshooting</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../getting-started/faq.html">❓ FAQ</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Guide</span></p>
@@ -213,6 +214,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../guide/trajectory-control.html">🏃‍♂️ Trajectory Control</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../guide/impedance-control.html">🫨 Impedance Control</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../guide/torque-control.html">💪 Torque Control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../guide/policy-deployment.html">🤖 Deploying Learned Policies (CRISP-Style Tutorial)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../guide/executing-motions.html">🎬 Executing Motions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../guide/reactions.html">⚡ Real-Time Reactions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../guide/realtime-motions.html">⏱️ Real-Time Motions</a></li>
@@ -288,13 +290,16 @@
 <li class="toctree-l2"><a class="reference internal" href="franky.CartesianImpedanceMotion.html">franky.CartesianImpedanceMotion</a></li>
 <li class="toctree-l2"><a class="reference internal" href="franky.CartesianImpedanceTrackingMotion.html">franky.CartesianImpedanceTrackingMotion</a></li>
 <li class="toctree-l2"><a class="reference internal" href="franky.CartesianImpedanceTracker.html">franky.CartesianImpedanceTracker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="franky.CRISPTracker.html">franky.CRISPTracker</a></li>
 <li class="toctree-l2"><a class="reference internal" href="franky.CRITICAL.html">franky.CRITICAL</a></li>
 <li class="toctree-l2"><a class="reference internal" href="franky.CartesianImpedanceGains.html">franky.CartesianImpedanceGains</a></li>
 <li class="toctree-l2"><a class="reference internal" href="franky.CartesianImpedanceParams.html">franky.CartesianImpedanceParams</a></li>
 <li class="toctree-l2"><a class="reference internal" href="franky.CartesianImpedanceMotionParams.html">franky.CartesianImpedanceMotionParams</a></li>
 <li class="toctree-l2"><a class="reference internal" href="franky.NullspaceGains.html">franky.NullspaceGains</a></li>
+<li class="toctree-l2"><a class="reference internal" href="franky.NullspaceProjectorType.html">franky.NullspaceProjectorType</a></li>
 <li class="toctree-l2"><a class="reference internal" href="franky.PostureTask.html">franky.PostureTask</a></li>
 <li class="toctree-l2"><a class="reference internal" href="franky.ManipulabilityTask.html">franky.ManipulabilityTask</a></li>
+<li class="toctree-l2"><a class="reference internal" href="franky.ImpedanceFilterParams.html">franky.ImpedanceFilterParams</a></li>
 <li class="toctree-l2"><a class="reference internal" href="franky.FrictionCompensationParams.html">franky.FrictionCompensationParams</a></li>
 <li class="toctree-l2"><a class="reference internal" href="franky.TorqueSafetyParams.html">franky.TorqueSafetyParams</a></li>
 <li class="toctree-l2"><a class="reference internal" href="franky.TorqueStopMotion.html">franky.TorqueStopMotion</a></li>
@@ -396,14 +401,15 @@
 control parameters.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="franky.Robot.__init__">
-<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">franky._franky._RobotInternal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fci_hostname</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">relative_dynamics_factor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="franky.RelativeDynamicsFactor.html#franky.RelativeDynamicsFactor" title="franky._franky.RelativeDynamicsFactor"><span class="pre">franky._franky.RelativeDynamicsFactor</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">default_torque_threshold</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">SupportsFloat</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">SupportsIndex</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">20.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">default_force_threshold</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">SupportsFloat</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">SupportsIndex</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">30.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">controller_mode</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="franky.ControllerMode.html#franky.ControllerMode" title="franky._franky.ControllerMode"><span class="pre">franky._franky.ControllerMode</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">_franky.ControllerMode.JointImpedance</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">realtime_config</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="franky.RealtimeConfig.html#franky.RealtimeConfig" title="franky._franky.RealtimeConfig"><span class="pre">franky._franky.RealtimeConfig</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">_franky.RealtimeConfig.Enforce</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kalman_q_process_var</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">SupportsFloat</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">SupportsIndex</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kalman_dq_process_var</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">SupportsFloat</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">SupportsIndex</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kalman_ddq_process_var</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">SupportsFloat</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">SupportsIndex</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kalman_control_process_var</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">SupportsFloat</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">SupportsIndex</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kalman_q_obs_var</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">SupportsFloat</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">SupportsIndex</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.01</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kalman_dq_obs_var</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">SupportsFloat</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">SupportsIndex</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kalman_q_d_obs_var</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">SupportsFloat</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">SupportsIndex</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kalman_dq_d_obs_var</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">SupportsFloat</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">SupportsIndex</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kalman_ddq_d_obs_var</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">SupportsFloat</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">SupportsIndex</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kalman_control_adaptation_rate</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">SupportsFloat</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">SupportsIndex</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.1</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#franky.Robot.__init__" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">franky._franky._RobotInternal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fci_hostname</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">relative_dynamics_factor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="franky.RelativeDynamicsFactor.html#franky.RelativeDynamicsFactor" title="franky._franky.RelativeDynamicsFactor"><span class="pre">franky._franky.RelativeDynamicsFactor</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.05</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">default_torque_threshold</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">SupportsFloat</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">SupportsIndex</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">20.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">default_force_threshold</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">SupportsFloat</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">SupportsIndex</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">30.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">controller_mode</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="franky.ControllerMode.html#franky.ControllerMode" title="franky._franky.ControllerMode"><span class="pre">franky._franky.ControllerMode</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">_franky.ControllerMode.JointImpedance</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">realtime_config</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="franky.RealtimeConfig.html#franky.RealtimeConfig" title="franky._franky.RealtimeConfig"><span class="pre">franky._franky.RealtimeConfig</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">_franky.RealtimeConfig.Enforce</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kalman_q_process_var</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">SupportsFloat</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">SupportsIndex</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kalman_dq_process_var</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">SupportsFloat</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">SupportsIndex</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kalman_ddq_process_var</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">SupportsFloat</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">SupportsIndex</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kalman_control_process_var</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">SupportsFloat</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">SupportsIndex</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kalman_q_obs_var</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">SupportsFloat</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">SupportsIndex</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.01</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kalman_dq_obs_var</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">SupportsFloat</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">SupportsIndex</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kalman_q_d_obs_var</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">SupportsFloat</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">SupportsIndex</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kalman_dq_d_obs_var</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">SupportsFloat</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">SupportsIndex</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kalman_ddq_d_obs_var</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">SupportsFloat</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">SupportsIndex</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kalman_control_adaptation_rate</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">SupportsFloat</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">SupportsIndex</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.1</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#franky.Robot.__init__" title="Link to this definition">¶</a></dt>
 <dd><p>Connect to a Franka robot.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>fci_hostname</strong> – The hostname or IP address of the robot.</p></li>
 <li><p><strong>relative_dynamics_factor</strong> – Global relative dynamics factor. The maximum velocity,
-acceleration, and jerk of the robot are scaled by this factor.</p></li>
+acceleration, and jerk of trajectory motions are scaled by this
+factor. Defaults to 0.05, so that new code starts slowly.</p></li>
 <li><p><strong>default_torque_threshold</strong> – Default torque threshold for the collision behavior [Nm].</p></li>
 <li><p><strong>default_force_threshold</strong> – Default force threshold for the collision behavior [N].</p></li>
 <li><p><strong>controller_mode</strong> – Default controller mode. See the libfranka documentation for details.</p></li>
@@ -666,8 +672,24 @@ nominal operation.</p></li>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="franky.Robot.set_ee">
-<span class="sig-name descname"><span class="pre">set_ee</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">franky._franky._RobotInternal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">NE_T_EE</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Annotated</span><span class="p"><span class="pre">[</span></span><span class="pre">collections.abc.Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">SupportsFloat</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">SupportsIndex</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'FixedSize(16)'</span></span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#franky.Robot.set_ee" title="Link to this definition">¶</a></dt>
-<dd><p>Sets the transformation <span class="math notranslate nohighlight">\(^{NE}T_{EE}\)</span> from nominal end effector to end effector frame.</p>
+<span class="sig-name descname"><span class="pre">set_ee</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#franky.Robot.set_ee" title="Link to this definition">¶</a></dt>
+<dd><p>Overloaded function.</p>
+<ol class="arabic simple">
+<li><p>set_ee(self: franky._franky._RobotInternal, NE_T_EE: franky._franky.Affine) -&gt; None</p></li>
+</ol>
+<p>Set the transformation from the nominal end effector frame to the end effector frame.</p>
+<p>Same as franka::Robot::setEE, but takes the transformation as an Affine instead of a column-major
+4x4 matrix in a flat array.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>NE_T_EE</strong> – Pose of the end effector frame EE in the nominal end effector frame NE (in the flange
+frame F for libfranka &lt; 0.8).</p>
+</dd>
+</dl>
+<ol class="arabic simple" start="2">
+<li><p>set_ee(self: franky._franky._RobotInternal, NE_T_EE: typing.Annotated[collections.abc.Sequence[typing.SupportsFloat | typing.SupportsIndex], “FixedSize(16)”]) -&gt; None</p></li>
+</ol>
+<p>Sets the transformation <span class="math notranslate nohighlight">\(^{NE}T_{EE}\)</span> from nominal end effector to end effector frame.</p>
 <p>The transformation matrix is represented as a vectorized 4x4 matrix in column-major format.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -739,8 +761,23 @@ nominal operation.</p></li>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="franky.Robot.set_k">
-<span class="sig-name descname"><span class="pre">set_k</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">franky._franky._RobotInternal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">EE_T_K</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Annotated</span><span class="p"><span class="pre">[</span></span><span class="pre">collections.abc.Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">SupportsFloat</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">SupportsIndex</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'FixedSize(16)'</span></span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#franky.Robot.set_k" title="Link to this definition">¶</a></dt>
-<dd><p>Sets the transformation <span class="math notranslate nohighlight">\(^{EE}T_K\)</span> from end effector frame to stiffness frame.</p>
+<span class="sig-name descname"><span class="pre">set_k</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#franky.Robot.set_k" title="Link to this definition">¶</a></dt>
+<dd><p>Overloaded function.</p>
+<ol class="arabic simple">
+<li><p>set_k(self: franky._franky._RobotInternal, EE_T_K: franky._franky.Affine) -&gt; None</p></li>
+</ol>
+<p>Set the transformation from the end effector frame to the stiffness frame.</p>
+<p>Same as franka::Robot::setK, but takes the transformation as an Affine instead of a column-major 4x4
+matrix in a flat array.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>EE_T_K</strong> – Pose of the stiffness frame K in the end effector frame EE.</p>
+</dd>
+</dl>
+<ol class="arabic simple" start="2">
+<li><p>set_k(self: franky._franky._RobotInternal, EE_T_K: typing.Annotated[collections.abc.Sequence[typing.SupportsFloat | typing.SupportsIndex], “FixedSize(16)”]) -&gt; None</p></li>
+</ol>
+<p>Sets the transformation <span class="math notranslate nohighlight">\(^{EE}T_K\)</span> from end effector frame to stiffness frame.</p>
 <p>The transformation matrix is represented as a vectorized 4x4 matrix in column-major format.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -1076,48 +1113,48 @@ franka::ControlException.</p>
             <ul>
 <li><a class="reference internal" href="#">franky.Robot</a><ul>
 <li><a class="reference internal" href="#franky.Robot"><code class="docutils literal notranslate"><span class="pre">Robot</span></code></a><ul>
-<li><a class="reference internal" href="#franky.Robot.__init__"><code class="docutils literal notranslate"><span class="pre">Robot.__init__()</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.create_web_session"><code class="docutils literal notranslate"><span class="pre">Robot.create_web_session()</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.join_motion"><code class="docutils literal notranslate"><span class="pre">Robot.join_motion()</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.move"><code class="docutils literal notranslate"><span class="pre">Robot.move()</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.poll_motion"><code class="docutils literal notranslate"><span class="pre">Robot.poll_motion()</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.recover_from_errors"><code class="docutils literal notranslate"><span class="pre">Robot.recover_from_errors()</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.set_cartesian_impedance"><code class="docutils literal notranslate"><span class="pre">Robot.set_cartesian_impedance()</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.set_collision_behavior"><code class="docutils literal notranslate"><span class="pre">Robot.set_collision_behavior()</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.set_ee"><code class="docutils literal notranslate"><span class="pre">Robot.set_ee()</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.set_guiding_mode"><code class="docutils literal notranslate"><span class="pre">Robot.set_guiding_mode()</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.set_joint_impedance"><code class="docutils literal notranslate"><span class="pre">Robot.set_joint_impedance()</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.set_k"><code class="docutils literal notranslate"><span class="pre">Robot.set_k()</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.set_load"><code class="docutils literal notranslate"><span class="pre">Robot.set_load()</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.stop"><code class="docutils literal notranslate"><span class="pre">Robot.stop()</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.control_rate"><code class="docutils literal notranslate"><span class="pre">Robot.control_rate</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.current_cartesian_state"><code class="docutils literal notranslate"><span class="pre">Robot.current_cartesian_state</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.current_cartesian_velocity"><code class="docutils literal notranslate"><span class="pre">Robot.current_cartesian_velocity</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.current_control_signal_type"><code class="docutils literal notranslate"><span class="pre">Robot.current_control_signal_type</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.current_joint_positions"><code class="docutils literal notranslate"><span class="pre">Robot.current_joint_positions</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.current_joint_state"><code class="docutils literal notranslate"><span class="pre">Robot.current_joint_state</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.current_joint_velocities"><code class="docutils literal notranslate"><span class="pre">Robot.current_joint_velocities</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.current_pose"><code class="docutils literal notranslate"><span class="pre">Robot.current_pose</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.degrees_of_freedom"><code class="docutils literal notranslate"><span class="pre">Robot.degrees_of_freedom</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.elbow_acceleration_limit"><code class="docutils literal notranslate"><span class="pre">Robot.elbow_acceleration_limit</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.elbow_jerk_limit"><code class="docutils literal notranslate"><span class="pre">Robot.elbow_jerk_limit</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.elbow_velocity_limit"><code class="docutils literal notranslate"><span class="pre">Robot.elbow_velocity_limit</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.fci_hostname"><code class="docutils literal notranslate"><span class="pre">Robot.fci_hostname</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.has_errors"><code class="docutils literal notranslate"><span class="pre">Robot.has_errors</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.is_in_control"><code class="docutils literal notranslate"><span class="pre">Robot.is_in_control</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.joint_acceleration_limit"><code class="docutils literal notranslate"><span class="pre">Robot.joint_acceleration_limit</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.joint_jerk_limit"><code class="docutils literal notranslate"><span class="pre">Robot.joint_jerk_limit</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.joint_velocity_limit"><code class="docutils literal notranslate"><span class="pre">Robot.joint_velocity_limit</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.model"><code class="docutils literal notranslate"><span class="pre">Robot.model</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.model_urdf"><code class="docutils literal notranslate"><span class="pre">Robot.model_urdf</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.relative_dynamics_factor"><code class="docutils literal notranslate"><span class="pre">Robot.relative_dynamics_factor</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.rotation_acceleration_limit"><code class="docutils literal notranslate"><span class="pre">Robot.rotation_acceleration_limit</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.rotation_jerk_limit"><code class="docutils literal notranslate"><span class="pre">Robot.rotation_jerk_limit</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.rotation_velocity_limit"><code class="docutils literal notranslate"><span class="pre">Robot.rotation_velocity_limit</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.state"><code class="docutils literal notranslate"><span class="pre">Robot.state</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.translation_acceleration_limit"><code class="docutils literal notranslate"><span class="pre">Robot.translation_acceleration_limit</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.translation_jerk_limit"><code class="docutils literal notranslate"><span class="pre">Robot.translation_jerk_limit</span></code></a></li>
-<li><a class="reference internal" href="#franky.Robot.translation_velocity_limit"><code class="docutils literal notranslate"><span class="pre">Robot.translation_velocity_limit</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.__init__"><code class="docutils literal notranslate"><span class="pre">__init__()</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.create_web_session"><code class="docutils literal notranslate"><span class="pre">create_web_session()</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.join_motion"><code class="docutils literal notranslate"><span class="pre">join_motion()</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.move"><code class="docutils literal notranslate"><span class="pre">move()</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.poll_motion"><code class="docutils literal notranslate"><span class="pre">poll_motion()</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.recover_from_errors"><code class="docutils literal notranslate"><span class="pre">recover_from_errors()</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.set_cartesian_impedance"><code class="docutils literal notranslate"><span class="pre">set_cartesian_impedance()</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.set_collision_behavior"><code class="docutils literal notranslate"><span class="pre">set_collision_behavior()</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.set_ee"><code class="docutils literal notranslate"><span class="pre">set_ee()</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.set_guiding_mode"><code class="docutils literal notranslate"><span class="pre">set_guiding_mode()</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.set_joint_impedance"><code class="docutils literal notranslate"><span class="pre">set_joint_impedance()</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.set_k"><code class="docutils literal notranslate"><span class="pre">set_k()</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.set_load"><code class="docutils literal notranslate"><span class="pre">set_load()</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.stop"><code class="docutils literal notranslate"><span class="pre">stop()</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.control_rate"><code class="docutils literal notranslate"><span class="pre">control_rate</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.current_cartesian_state"><code class="docutils literal notranslate"><span class="pre">current_cartesian_state</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.current_cartesian_velocity"><code class="docutils literal notranslate"><span class="pre">current_cartesian_velocity</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.current_control_signal_type"><code class="docutils literal notranslate"><span class="pre">current_control_signal_type</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.current_joint_positions"><code class="docutils literal notranslate"><span class="pre">current_joint_positions</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.current_joint_state"><code class="docutils literal notranslate"><span class="pre">current_joint_state</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.current_joint_velocities"><code class="docutils literal notranslate"><span class="pre">current_joint_velocities</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.current_pose"><code class="docutils literal notranslate"><span class="pre">current_pose</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.degrees_of_freedom"><code class="docutils literal notranslate"><span class="pre">degrees_of_freedom</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.elbow_acceleration_limit"><code class="docutils literal notranslate"><span class="pre">elbow_acceleration_limit</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.elbow_jerk_limit"><code class="docutils literal notranslate"><span class="pre">elbow_jerk_limit</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.elbow_velocity_limit"><code class="docutils literal notranslate"><span class="pre">elbow_velocity_limit</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.fci_hostname"><code class="docutils literal notranslate"><span class="pre">fci_hostname</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.has_errors"><code class="docutils literal notranslate"><span class="pre">has_errors</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.is_in_control"><code class="docutils literal notranslate"><span class="pre">is_in_control</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.joint_acceleration_limit"><code class="docutils literal notranslate"><span class="pre">joint_acceleration_limit</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.joint_jerk_limit"><code class="docutils literal notranslate"><span class="pre">joint_jerk_limit</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.joint_velocity_limit"><code class="docutils literal notranslate"><span class="pre">joint_velocity_limit</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.model"><code class="docutils literal notranslate"><span class="pre">model</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.model_urdf"><code class="docutils literal notranslate"><span class="pre">model_urdf</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.relative_dynamics_factor"><code class="docutils literal notranslate"><span class="pre">relative_dynamics_factor</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.rotation_acceleration_limit"><code class="docutils literal notranslate"><span class="pre">rotation_acceleration_limit</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.rotation_jerk_limit"><code class="docutils literal notranslate"><span class="pre">rotation_jerk_limit</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.rotation_velocity_limit"><code class="docutils literal notranslate"><span class="pre">rotation_velocity_limit</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.state"><code class="docutils literal notranslate"><span class="pre">state</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.translation_acceleration_limit"><code class="docutils literal notranslate"><span class="pre">translation_acceleration_limit</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.translation_jerk_limit"><code class="docutils literal notranslate"><span class="pre">translation_jerk_limit</span></code></a></li>
+<li><a class="reference internal" href="#franky.Robot.translation_velocity_limit"><code class="docutils literal notranslate"><span class="pre">translation_velocity_limit</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -1131,7 +1168,7 @@ franka::ControlException.</p>
       
     </aside>
   </div>
-</div><script src="../../_static/documentation_options.js?v=51b770b3"></script>
+</div><script src="../../_static/documentation_options.js?v=20623aea"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>
